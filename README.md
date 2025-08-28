@@ -1,4 +1,4 @@
-# 🏃‍♂️ PerformanceSport API
+#  PerformanceSport API
 
 Une API REST modern pour la gestion des performances sportives, construite avec **Hono**, **TypeORM** et **MySQL**.
 
@@ -72,7 +72,7 @@ Une API REST modern pour la gestion des performances sportives, construite avec 
 
    L'API sera accessible sur `http://localhost:3000`
 
-## 🛠️ Technologies utilisées
+## Technologies utilisées
 
 - **[Hono](https://hono.dev/)** - Framework web ultra-rapide
 - **[TypeORM](https://typeorm.io/)** - ORM TypeScript
@@ -111,7 +111,7 @@ performancesport/
 └── README.md
 ```
 
-## 🔧 Configuration
+##  Configuration
 
 ### Variables d'environnement
 
@@ -133,7 +133,7 @@ Le fichier `src/config/database.ts` configure :
 -  Gestion des entités
 -  Logging des requêtes
 
-## 🔐 Authentification par clés d'API
+##  Authentification par clés d'API
 
 ### Principe
 
@@ -161,8 +161,7 @@ curl http://localhost:3000/athletes/1?api_key=user-key-12
 
 ### Clés d'API de test
 
-| Clé | User ID | Status |
-|-----|---------|--------|
+Clé, UserID, Status
 ('user-key-1', 1, 1)
 ('user-key-2', 2, 1)
 ('user-key-3', 3, 1)
@@ -178,7 +177,7 @@ curl http://localhost:3000/athletes/1?api_key=user-key-12
 
 ### Endpoints disponibles
 
-#### 🏃‍♂️ Athletes
+####  Athletes
 
 ##### GET /athletes
 Récupère la liste de tous les athlètes.
@@ -196,7 +195,7 @@ Récupère la liste de tous les athlètes.
 ]
 ```
 
-##### GET /athletes/:id 🔐
+##### GET /athletes/:id 
 Récupère un athlète spécifique par son ID.
 
 **Authentification :** Clé d'API requise
@@ -254,8 +253,6 @@ curl http://localhost:3000/athletes/1?api_key=user-key-12
 Une collection Bruno complète est disponible avec :
 -  Toutes les requêtes HTTP
 -  Tests automatisés
--  Assertions de validation
-- Environnements (local/staging/prod)
 
 ## Déploiement
 
