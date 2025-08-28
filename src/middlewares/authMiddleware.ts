@@ -87,7 +87,7 @@ export const authorizeRole = (requiredRole: 'admin' | 'user') => {
 };
 
 /**
- * Exemple de middleware de propriété des données (bonus) :
+ * Exemple de middleware de propriété des données non fonctionnel :
  * Vérifie si l'utilisateur est le propriétaire de la ressource.
  */
 export const checkOwnership = (resourceIdParamName: string) => {
@@ -95,7 +95,7 @@ export const checkOwnership = (resourceIdParamName: string) => {
     const userId = c.get('userId'); // L'ID de l'utilisateur connecté
     const resourceId = c.req.param(resourceIdParamName); // L'ID de la ressource depuis les paramètres de l'URL
 
-    // Dans un cas réel, vous iriez chercher la ressource dans la base de données
+    // Dans un cas réel, on va chercher la ressource dans la base de données
     // pour vérifier si son propriétaire correspond à userId.
     // Par exemple:
     // const resource = await resourceService.findById(resourceId);
@@ -103,10 +103,10 @@ export const checkOwnership = (resourceIdParamName: string) => {
     //   return c.json({ message: 'Accès interdit: Vous n\'êtes pas le propriétaire de cette ressource.' }, 403);
     // }
 
-    // Pour l'instant, c'est une simulation. Vous devez implémenter la logique réelle.
+    // Pour l'instant, on implémente la logique réelle.
     console.log(`Vérification de propriété: userId=${userId}, resourceId=${resourceId}`);
     // Simule la vérification de propriété pour la PoC.
-    // Vous devriez ici faire une requête DB pour vérifier la propriété.
+    // Requête DB pour vérifier la propriété.
     if (userId !== resourceId) { // Exemple très simplifié: si l'ID de l'utilisateur est le même que l'ID de la ressource
         // return c.json({ message: 'Accès interdit: Vous n\'êtes pas le propriétaire de cette ressource.' }, 403);
     }

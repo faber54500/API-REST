@@ -28,7 +28,7 @@ export class User {
   email!: string;
 
   /**
-   * @Column() pour le mot de passe haché. Ne jamais stocker les mots de passe en clair.
+   * @Column() pour le mot de passe haché. 
    * La longueur doit être suffisante pour accueillir un hachage Bcrypt.
    */
   @Column({ type: 'varchar', length: 255, nullable: false })

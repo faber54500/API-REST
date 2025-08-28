@@ -24,14 +24,14 @@ const privateRoutes = new Hono();
 // Initialise le dépôt et le service d'athlètes.
 const athleteRepository = new AthleteRepository(AppDataSource.getRepository(Athlete));
 const athleteService = new AthleteService(athleteRepository);
-const athleteController = new AthleteController(athleteService); // Le contrôleur utilise le service
+const athleteController = new AthleteController(); // Le contrôleur utilise directement le repository
 
 /**
  * Schéma Zod pour la validation des données d'un athlète lors de la création/mise à jour.
  */
 const athleteSchema = z.object({
   Name: z.string().min(1, 'Le nom est requis.'),
-  Gender: z.enum(['M', 'F'], 'Le genre doit être "M" ou "F".'),
+  Gender: z.enum(['M', 'F'], { errorMap: () => ({ message: 'Le genre doit être "M" ou "F".' }) }),
   Runtime: z.number().positive('Le temps de course doit être positif.'),
   Age: z.number().int().min(10, 'L\'âge doit être un entier positif et au moins 10.'),
   Weight: z.number().positive('Le poids doit être positif.'),
@@ -63,6 +63,14 @@ privateRoutes.put('/athletes/:id', zValidator('json', athleteSchema.partial()), 
 
 // Route pour supprimer un athlète par son ID (DELETE).
 privateRoutes.delete('/athletes/:id', athleteController.deleteAthlete.bind(athleteController));
+
+// Route pour récupérer les athlètes filtrés selon l'utilisateur connecté (GET).
+// user1 voit seulement les IDs impairs, user2 voit seulement les IDs pairs
+privateRoutes.get('/athletes/my-access', athleteController.getAthletesByUserAccess.bind(athleteController));
+
+// Route pour récupérer les athlètes d'un utilisateur spécifique (GET).
+// Utilise la même logique de filtrage par user ID
+privateRoutes.get('/users/:id/athletes', athleteController.getAthletesByUserAccess.bind(athleteController));
 
 // Exporte le routeur privé.
 export { privateRoutes };

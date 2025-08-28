@@ -54,8 +54,22 @@ app.route('/', privateApi);
 
 // Supprime les doublons et corrige la logique d'exclusion des routes publiques
 app.use('*', async (c, next) => {
-  const publicPaths = ['/auth/login', '/auth/register'];
-  if (publicPaths.includes(c.req.path)) {
+  const publicPaths = [
+    '/auth/login', 
+    '/auth/register',
+    '/athletes',
+    '/athletes/',
+    '/athletes/filter/gender',
+    '/athletes/order/age-desc',
+    '/athletes/sorted/age'
+  ];
+  
+  // Vérifie si le chemin commence par un des chemins publics
+  const isPublicPath = publicPaths.some(path => 
+    c.req.path === path || c.req.path.startsWith(path + '/')
+  );
+  
+  if (isPublicPath) {
     console.log(`[app.ts] Route publique détectée : ${c.req.path}, middleware ignoré.`);
     return next();
   }

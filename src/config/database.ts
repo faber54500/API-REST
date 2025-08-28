@@ -1,13 +1,15 @@
-// config/database.ts
+// config/database.ts du 28/08/2025
 
 // Importe la classe DataSource de TypeORM, qui est le point d'entrée pour la connexion à la DB.
 import { DataSource } from 'typeorm';
-// Importe l'entité Athlete. Assurez-vous d'importer toutes vos entités ici.
+// Importe l'entité Athlete.
 import { Athlete } from '../entities/Athlete';
-// Importe l'entité User si vous l'avez créée pour l'authentification.
-import { User } from '../entities/User'; // Assurez-vous de créer cette entité dans entities/User.ts
+// Importe l'entité User 
+import { User } from '../entities/User'; // création de cette entité dans entities/User.ts
+// Importe l'entité ApiKey pour la gestion des clés d'API
+import { ApiKey } from '../entities/ApiKey';
 // Importe la configuration de l'application, qui contient les variables d'environnement pour la DB.
-import { config } from './../utils/config'; // Remontée d'un niveau pour l'accès aux utilitaires
+import { config } from '../utils/config'; // Remontée d'un niveau pour l'accès aux utilitaires
 
 /**
  * @constant AppDataSource
@@ -15,7 +17,7 @@ import { config } from './../utils/config'; // Remontée d'un niveau pour l'acc�
  * Elle est configurée avec les informations de connexion et la liste des entités.
  */
 export const AppDataSource = new DataSource({
-  // Type de base de données. Changez selon votre choix (mysql, mariadb, postgres, etc.).
+  // Type de base de données. 
   type: "mysql",
 
   // Informations de connexion récupérées de l'objet de configuration (chargé depuis .env).
@@ -26,8 +28,7 @@ export const AppDataSource = new DataSource({
   database: config.dbName,
 
   // Liste des entités (modèles de données) que TypeORM doit gérer.
-  // Assurez-vous d'ajouter toutes vos entités ici.
-  entities: [Athlete, User], // Ajoutez toutes vos entités ici (ex: Athlete, User, etc.)
+  entities: [Athlete, User, ApiKey], 
 
   /**
    * `synchronize: true` : **À utiliser UNIQUEMENT en développement.**

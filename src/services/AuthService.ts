@@ -105,8 +105,8 @@ export class AuthService {
       throw new Error('Mot de passe incorrect.');
     }
 
-    // Génère un token JWT
-    const token = jwt.sign({ id: user.id, email: user.email }, process.env.JWT_SECRET || 'default_secret', {
+    // Génère un token JWT avec l'ID, l'email et le rôle de l'utilisateur
+    const token = jwt.sign({ userId: user.id, email: user.email, role: user.role }, process.env.JWT_SECRET || 'default_secret', {
       expiresIn: '1h',
     });
 

@@ -13,8 +13,7 @@ import { AppDataSource } from './config/database'; // Assurez-vous que ce chemin
 
 // Définit le port sur lequel l'application écoutera.
 // Utilise la variable d'environnement PORT si elle existe, sinon utilise 3000 par défaut.
-// Note: Dans Bun, les variables d'environnement sont accessibles via `process.env`.
-// Assurez-vous d'avoir un fichier .env à la racine de votre projet si vous l'utilisez.
+//  fichier .env à la racine de votre projet si vous l'utilisez.
 const port = parseInt(process.env.PORT || '3000');
 
 // Fonction asynchrone pour initialiser l'application.

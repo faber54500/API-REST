@@ -19,6 +19,10 @@
     "skipLibCheck": true,
     "noFallthroughCasesInSwitch": true,
 
+    // Decorator support for TypeORM
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+
     // Some stricter flags (disabled by default)
     "noUnusedLocals": false,
     "noUnusedParameters": false,
