@@ -1,0 +1,1362 @@
+{
+  "info": {
+    "name": "Athletes API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Création Athlete avec user",
+      "event": [],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer user-key-1",
+            "disabled": false,
+            "type": "default"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjFAZW1haWwuY29tIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYyODA0MDIsImV4cCI6MTc1NjI4NDAwMn0.O6dWJrAjCvFc4x_cusYNavZcCa0aozB2EmJmKxLkyU",
+            "type": "string"
+          }
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/athletes",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "athletes"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"Name\": \"leon\",\n  \"Gender\": \"M\",\n  \"Runtime\": 9.5,\n  \"Age\": 30,\n  \"Weight\": 75.5,\n  \"Oxygen_consumption\": 50.2,\n  \"Run_pulse\": 160,\n  \"Res_pulse\": 70,\n  \"Maximum_pulse\": 180,\n  \"Performance\": 12,\n  \"programmeID\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Filtre par programme",
+      "event": [],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjFAZW1haWwuY29tIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYyODA0MDIsImV4cCI6MTc1NjI4NDAwMn0.O6dWJrAjCvFc4x_cusYNavZcCa0aozB2EmJmKxLkyU4",
+            "type": "string"
+          }
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/programme/2",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "programme",
+            "2"
+          ],
+          "query": [],
+          "variable": []
+        }
+      }
+    },
+    {
+      "name": "Get All Athletes age ascendant",
+      "event": [],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/athletes/sorted/age?order=asc",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "athletes",
+            "sorted",
+            "age"
+          ],
+          "query": [
+            {
+              "key": "order",
+              "value": "asc"
+            }
+          ],
+          "variable": []
+        }
+      }
+    },
+    {
+      "name": "Get All Athletes age descendant",
+      "event": [],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/athletes/sorted/age?order=desc",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "athletes",
+            "sorted",
+            "age"
+          ],
+          "query": [
+            {
+              "key": "order",
+              "value": "desc"
+            }
+          ],
+          "variable": []
+        }
+      }
+    },
+    {
+      "name": "Get All Athletes par gender",
+      "event": [],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/athletes/filter/gender?gender=M",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "athletes",
+            "filter",
+            "gender"
+          ],
+          "query": [
+            {
+              "key": "gender",
+              "value": "M"
+            }
+          ],
+          "variable": []
+        }
+      }
+    },
+    {
+      "name": "Get all Athletes user1 athlete impair",
+      "event": [],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer user-key-12",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjFAZW1haWwuY29tIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYxNDA1MzksImV4cCI6MTc1NjE0NDEzOX0.ucCRP-YVmtY9hNMp0fdzyW4Ro7Wwu2w0P_vyLNG6EIE",
+            "type": "string"
+          }
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/users/1/athletes",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "users",
+            "1",
+            "athletes"
+          ],
+          "query": [],
+          "variable": []
+        }
+      }
+    },
+    {
+      "name": "Get all Athletes user2 athlete pair",
+      "event": [],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer user-key-2",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsImVtYWlsIjoidXNlcjJAZW1haWwuY29tIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYxNDA0NjgsImV4cCI6MTc1NjE0NDA2OH0.SFJhp7Q6FPd7WURMYXHHMJFXyPZ93aZuPrUE_PMWuQc",
+            "type": "string"
+          }
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/users/2/athletes",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "users",
+            "2",
+            "athletes"
+          ],
+          "query": [],
+          "variable": []
+        }
+      }
+    },
+    {
+      "name": "Get All Athletes",
+      "event": [],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/athletes",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "athletes"
+          ],
+          "query": [],
+          "variable": []
+        }
+      }
+    },
+    {
+      "name": "Get one athlete test clé user",
+      "event": [],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/athletes/1?api_key=user-key-1",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "athletes",
+            "1"
+          ],
+          "query": [
+            {
+              "key": "api_key",
+              "value": "user-key-1"
+            }
+          ],
+          "variable": []
+        }
+      }
+    },
+    {
+      "name": "Get one Athletes user1 athlete impair",
+      "event": [],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "",
+            "value": "",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjFAZW1haWwuY29tIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYyODA0MDIsImV4cCI6MTc1NjI4NDAwMn0.O6dWJrAjCvFc4x_cusYNavZcCa0aozB2EmJmKxLkyU4",
+            "type": "string"
+          }
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/users/1/athletes",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "users",
+            "1",
+            "athletes"
+          ],
+          "query": [],
+          "variable": []
+        }
+      }
+    },
+    {
+      "name": "Get one Athletes user2 athlete pair",
+      "event": [],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "",
+            "value": "",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsImVtYWlsIjoidXNlcjJAZW1haWwuY29tIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYyODEwMDEsImV4cCI6MTc1NjI4NDYwMX0.Z35UGqH4EWrfUzRpHP6Dhgb5ZClBkoCXsxDVN2HsVf0",
+            "type": "string"
+          }
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/athletes/?api_key=user-key-12",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "athletes",
+            ""
+          ],
+          "query": [
+            {
+              "key": "api_key",
+              "value": "user-key-12"
+            }
+          ],
+          "variable": []
+        }
+      }
+    },
+    {
+      "name": "modification Athlete avec user",
+      "event": [],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer user-key-1",
+            "disabled": false,
+            "type": "default"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjFAZW1haWwuY29tIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYyODA0MDIsImV4cCI6MTc1NjI4NDAwMn0.O6dWJrAjCvFc4x_cusYNavZcCa0aozB2EmJmKxLkyU4",
+            "type": "string"
+          }
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/athletes/3",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "athletes",
+            "3"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"programmeID\": 3,\n  \"id\": 3,\n  \"Name\": \"Luannemodif\",\n  \"Gender\": \"F\",\n  \"Runtime\": 8.65,\n  \"Age\": 43,\n  \"Weight\": 85.84,\n  \"Oxygen_consumption\": 54.3,\n  \"Run_pulse\": 156,\n  \"Res_pulse\": 45,\n  \"Maximum_pulse\": 168,\n  \"Performance\": 13\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Obtention token admin 1",
+      "event": [],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin1@email.com\",\n  \"password\": \"password\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Obtention token admin 2",
+      "event": [],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin2@email.com\",\n  \"password\": \"password\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Obtention token  admin2",
+      "event": [],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin1@email.com\",\n  \"password\": \"password\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Obtention token user 1",
+      "event": [],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user1@email.com\",\n  \"password\": \"password\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Obtention token user 2",
+      "event": [],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user2@email.com\",\n  \"password\": \"password\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "suppression  Athlete avec admin2",
+      "event": [],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer user-key-123",
+            "disabled": true,
+            "type": "default"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": true,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsImVtYWlsIjoiYWRtaW4yQGVtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc1NjI4MTA0NSwiZXhwIjoxNzU2Mjg0NjQ1fQ.mwbdnQkO9FKdc6tqdElC8ZdJmgC9VOWIHbRUYuQ8uDo",
+            "type": "string"
+          }
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/athletes/2",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "athletes",
+            "2"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "suppression  Athlete avec user",
+      "event": [],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer user-key-1",
+            "disabled": false,
+            "type": "default"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjFAZW1haWwuY29tIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYyODA0MDIsImV4cCI6MTc1NjI4NDAwMn0.O6dWJrAjCvFc4x_cusYNavZcCa0aozB2EmJmKxLkyU4",
+            "type": "string"
+          }
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/athletes/22",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "athletes",
+            "22"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "suppression  Athlete user2",
+      "event": [],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer user-key-12",
+            "disabled": false,
+            "type": "default"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsImVtYWlsIjoidXNlcjJAZW1haWwuY29tIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYyODEwMDEsImV4cCI6MTc1NjI4NDYwMX0.Z35UGqH4EWrfUzRpHP6Dhgb5ZClBkoCXsxDVN2HsVf0",
+            "type": "string"
+          }
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/athletes/15",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "athletes",
+            "15"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"programmeID\": 3,\n  \"id\": 3,\n  \"Name\": \"Luanne\",\n  \"Gender\": \"F\",\n  \"Runtime\": 8.65,\n  \"Age\": 43,\n  \"Weight\": 85.84,\n  \"Oxygen_consumption\": 54.3,\n  \"Run_pulse\": 156,\n  \"Res_pulse\": 45,\n  \"Maximum_pulse\": 168,\n  \"Performance\": 13\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Test Filtre par programme",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const assert = require('chai').assert;",
+              "",
+              "test(\"Le statut HTTP doit être 200 (OK)\", () => {",
+              "    assert.equal(res.status, 200);",
+              "});",
+              "",
+              "test(\"La réponse est un objet et non un tableau\", () => {",
+              "    assert.isObject(res.body, \"La réponse doit être un objet\");",
+              "});",
+              "",
+              "test(\"Le message du programme est correct\", () => {",
+              "    assert.property(res.body, \"message\", \"La réponse doit contenir une propriété 'message'\");",
+              "    assert.equal(res.body.message, \"Programme demandé : 2\", \"Le message doit correspondre au programme demandé\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer user-key-12",
+            "disabled": false,
+            "type": "default"
+          },
+          {
+            "key": "api_key",
+            "value": "user-key-12",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjFAZW1haWwuY29tIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYyODQzNzYsImV4cCI6MTc1NjI4Nzk3Nn0.yuwzeuIrG7p202iVl1MqhxtZLuEiWZxrRrUeNQ2ADdE",
+            "type": "string"
+          }
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/programme/2",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "programme",
+            "2"
+          ],
+          "query": [],
+          "variable": []
+        }
+      }
+    },
+    {
+      "name": "Test Get All Athletes copy",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// 1. Importer la fonction 'assert' depuis la bibliothèque 'chai'",
+              "const assert = require('chai').assert;",
+              "",
+              "// 2. Envelopper chaque assertion dans un bloc test() avec une description claire",
+              "test(\"Le statut HTTP doit être 200\", () => {",
+              "  assert.equal(res.status, 200, \"Le statut de la réponse n'était pas 200\");",
+              "});",
+              "",
+              "test(\"La réponse doit être un tableau\", () => {",
+              "  assert.isArray(res.body, \"Le corps de la réponse n'est pas un tableau\");",
+              "});",
+              "",
+              "// Ajout d'un test pour vérifier que le tableau n'est pas vide avant d'accéder à l'index 0",
+              "test(\"Le tableau d'athlètes n'est pas vide\", () => {",
+              "  assert.isAbove(res.body.length, 0, \"Le tableau de réponse est vide\");",
+              "});",
+              "",
+              "test(\"La structure du premier athlète est correcte\", () => {",
+              "  // On s'assure qu'il y a au moins un élément avant de tester ses propriétés",
+              "  if (res.body.length > 0) {",
+              "    const firstAthlete = res.body[0];",
+              "    assert.isNumber(firstAthlete.id, \"L'ID du premier athlète doit être un nombre\");",
+              "    assert.isString(firstAthlete.Name, \"Le nom du premier athlète doit être une chaîne de caractères\");",
+              "  }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/athletes",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "athletes"
+          ],
+          "query": [],
+          "variable": []
+        }
+      }
+    },
+    {
+      "name": "test Get all Athletes user1 athlete impair",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const assert = require('chai').assert;",
+              "",
+              "test(\"Le statut HTTP doit être 200 (OK)\", () => { ",
+              "    assert.equal(res.status, 200); ",
+              "});",
+              "",
+              "test(\"La réponse contient un tableau d'athlètes non vide\", () => { ",
+              "    assert.isArray(res.body.athletes, \"La propriété 'athletes' doit être un tableau\"); ",
+              "    assert.isAbove(res.body.athletes.length, 0, \"Le tableau d'athlètes ne doit pas être vide\"); ",
+              "});",
+              "",
+              "test(\"Tous les athlètes retournés ont un ID impair\", () => { ",
+              "    res.body.athletes.forEach(athlete => { ",
+              "        const isOdd = athlete.id % 2 !== 0;",
+              "        assert.isTrue(isOdd, `L'ID de l'athlète ${athlete.Name} (ID: ${athlete.id}) devrait être impair.`);",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer user-key-12",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjFAZW1haWwuY29tIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYyODU4NjIsImV4cCI6MTc1NjI4OTQ2Mn0.cYESirO4CzsHWevF59bv_8tYBcnA4uknZJMReUE0RSs",
+            "type": "string"
+          }
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/users/1/athletes",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "users",
+            "1",
+            "athletes"
+          ],
+          "query": [],
+          "variable": []
+        }
+      }
+    },
+    {
+      "name": "Test Get all Athletes user2 athlete pair",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const assert = require('chai').assert;",
+              "",
+              "test(\"Le statut HTTP doit être 200 (OK)\", () => { ",
+              "    assert.equal(res.status, 200); ",
+              "});",
+              "",
+              "test(\"La réponse contient un tableau d'athlètes non vide\", () => { ",
+              "    assert.isArray(res.body.athletes, \"La propriété 'athletes' doit être un tableau\"); ",
+              "    assert.isAbove(res.body.athletes.length, 0, \"Le tableau d'athlètes ne doit pas être vide\"); ",
+              "});",
+              "",
+              "test(\"Tous les athlètes retournés ont un ID pair\", () => { ",
+              "    res.body.athletes.forEach(athlete => { ",
+              "        const isEven = athlete.id % 2 === 0;",
+              "        assert.isTrue(isEven, `L'ID de l'athlète ${athlete.Name} (ID: ${athlete.id}) devrait être pair.`);",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer user-key-2",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsImVtYWlsIjoidXNlcjJAZW1haWwuY29tIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYyODYxNjgsImV4cCI6MTc1NjI4OTc2OH0.zECNpf5JeA9YaouJmMW3NXP-RE6L0tY-nNm6bsT3rw4",
+            "type": "string"
+          }
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/users/2/athletes",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "users",
+            "2",
+            "athletes"
+          ],
+          "query": [],
+          "variable": []
+        }
+      }
+    },
+    {
+      "name": "Test Obtention token user 1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const assert = require('chai').assert;",
+              "",
+              "test(\"la connexion de l'utilisateur 'user' réussit et renvoie un token\", () => { ",
+              "    assert.equal(res.status, 200, \"Le statut de la réponse doit être 200\"); ",
+              "    assert.isString(res.body.token, \"La réponse doit contenir un token JWT\"); ",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user1@email.com\",\n  \"password\": \"password\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Test suppression  Athlete avec admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const assert = require('chai').assert;",
+              "",
+              "test(\"Le statut HTTP doit être 200 (OK) après suppression\", () => {",
+              "  assert.equal(res.status, 200, \"Le statut devrait être 200 car l'athlète a été supprimé avec succès\");",
+              "});",
+              "",
+              "test(\"Le message de confirmation est correct\", () => {",
+              "  assert.isObject(res.body, \"La réponse doit être un objet JSON\");",
+              "  assert.equal(",
+              "    res.body.message,",
+              "    \"Athlète supprimé avec succès.\",",
+              "    \"Le message retourné n'est pas celui attendu après suppression\"",
+              "  );",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer user-key-12",
+            "disabled": false,
+            "type": "default"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiYWRtaW4xQGVtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc1NjI4NTM3MSwiZXhwIjoxNzU2Mjg4OTcxfQ.4mSNU2mMXij8pnDeHlPr2KXW6WSyHhc0TPceHOMQBrA",
+            "type": "string"
+          }
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/athletes/33",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "athletes",
+            "33"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Test suppression  Athlete avec user",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const assert = require('chai').assert;",
+              "",
+              "test(\"Le statut HTTP doit être 403 (Forbidden)\", () => {",
+              "  // 403 Forbidden est le statut approprié pour un problème de droits",
+              "  assert.equal(res.status, 403, \"Accès interdit: Seuls les administrateurs peuvent supprimer des athlètes.\");",
+              "});",
+              "",
+              "test(\"Le message d'erreur est correct et explicite\", () => {",
+              "  assert.isObject(res.body, \"La réponse d'erreur doit être un objet JSON\");",
+              "  assert.equal(",
+              "    res.body.message,",
+              "    \"Accès interdit: Seuls les administrateurs peuvent supprimer des athlètes.\",",
+              "    \"Le message d'erreur ne correspond pas\"",
+              "  );",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer user-key-12",
+            "disabled": false,
+            "type": "default"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoidXNlcjFAZW1haWwuY29tIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYyODQ5ODQsImV4cCI6MTc1NjI4ODU4NH0.dtDFrM1lL9dZOMFZoc_7T5qOG1LsONZUSMqF5xxf3sE",
+            "type": "string"
+          }
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/athletes/36",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "athletes",
+            "36"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "bruno",
+      "event": []
+    },
+    {
+      "name": "Création Athlete avec  admin",
+      "event": [],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer user-key-1",
+            "disabled": false,
+            "type": "default"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiYWRtaW4xQGVtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc1NjI4MDQ0NCwiZXhwIjoxNzU2Mjg0MDQ0fQ.Xf3lo5RqYWzgeOpzir4J-727KaM7RmWl9u_NFuVpSuw",
+            "type": "string"
+          }
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/athletes",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "athletes"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"Name\": \"leon\",\n  \"Gender\": \"M\",\n  \"Runtime\": 9.5,\n  \"Age\": 30,\n  \"Weight\": 75.5,\n  \"Oxygen_consumption\": 50.2,\n  \"Run_pulse\": 160,\n  \"Res_pulse\": 70,\n  \"Maximum_pulse\": 180,\n  \"Performance\": 12,\n  \"programmeID\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "modification Athlete avec admin",
+      "event": [],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer user-key-1",
+            "disabled": false,
+            "type": "default"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImVtYWlsIjoiYWRtaW4xQGVtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc1NjI4MDQ0NCwiZXhwIjoxNzU2Mjg0MDQ0fQ.Xf3lo5RqYWzgeOpzir4J-727KaM7RmWl9u_NFuVpSuw",
+            "type": "string"
+          }
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:3000/athletes/3",
+          "protocol": "http",
+          "host": [
+            "localhost:3000"
+          ],
+          "path": [
+            "athletes",
+            "3"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"programmeID\": 3,\n  \"id\": 3,\n  \"Name\": \"Luannemodif\",\n  \"Gender\": \"F\",\n  \"Runtime\": 8.65,\n  \"Age\": 43,\n  \"Weight\": 85.84,\n  \"Oxygen_consumption\": 54.3,\n  \"Run_pulse\": 156,\n  \"Res_pulse\": 45,\n  \"Maximum_pulse\": 168,\n  \"Performance\": 13\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "variable": []
+}
